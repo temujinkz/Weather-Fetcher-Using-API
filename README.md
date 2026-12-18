@@ -1,19 +1,31 @@
-# Steps:
-Install Required Libraries:
+# Weather Fetcher
 
-Install requests and python-dotenv if not installed:
+A command-line app that prints the current weather for any city using the [OpenWeatherMap](https://openweathermap.org/current) Current Weather API: temperature, humidity, conditions and wind speed.
 
-pip install requests python-dotenv
-Create a .env File:
+```
+$ python main.py
+Enter city name: London
+Weather in London:
+Temperature: ...°C
+Humidity: ...%
+Condition: ...
+Wind Speed: ... m/s
+```
 
-In the same directory as main.py, create a file named .env:
-makefile
-Copy code
-API_KEY=your_openweathermap_api_key
-Run the Script:
+## Setup
 
-Run the script, enter a city name, and see the current weather details.
-bash
-Copy code
+1. Get a free API key at [openweathermap.org](https://home.openweathermap.org/api_keys).
+2. Install dependencies and add your key:
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env   # then put your key in .env
 python main.py
-This single main.py file handles fetching and displaying weather data using the API key securely stored in a .env file.
+```
+
+The key is read from `.env` with `python-dotenv` and is never committed (`.env` is gitignored).
+
+## Notes
+
+- Requests go over HTTPS with a 10 second timeout.
+- An unknown city prints the API's error message instead of crashing.

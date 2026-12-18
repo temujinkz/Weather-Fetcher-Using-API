@@ -6,17 +6,20 @@ from dotenv import load_dotenv
 load_dotenv()
 
 API_KEY = os.getenv('API_KEY')
-BASE_URL = 'http://api.openweathermap.org/data/2.5/weather'
+BASE_URL = 'https://api.openweathermap.org/data/2.5/weather'
 
 def get_weather(city):
+    if not API_KEY:
+        print("Missing API_KEY. Copy .env.example to .env and add your OpenWeatherMap key.")
+        return None
     try:
         # Construct the full API URL with city and API key
-        url = f"{BASE_URL}?q={city}&appid={API_KEY}&units=metric"
-        response = requests.get(url)
+        params = {"q": city, "appid": API_KEY, "units": "metric"}
+        response = requests.get(BASE_URL, params=params, timeout=10)
         data = response.json()
 
         # Check if the response is valid
-        if data['cod'] != 200:
+        if str(data.get('cod')) != '200':
             print(f"City not found: {data['message']}")
             return None
 
